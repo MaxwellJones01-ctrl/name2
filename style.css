@@ -1,0 +1,1297 @@
+/* ==========================================================================
+   MAXWELL JONES — THE CRIMSON OSSUARY
+   Palette: Pure Deep Black (#000000) & Dark Red (#4a0407 - #a31016)
+   Aesthetic: Medieval Gothic, Pointed Arches, Wrought Iron & Carved Bone
+   ========================================================================== */
+
+:root {
+  --void-black: #000000;
+  --catacomb-black: #050101;
+  --obsidian-surface: rgba(8, 1, 2, 0.88);
+  --obsidian-hover: rgba(18, 2, 4, 0.95);
+
+  --blood-deep: #380305;
+  --blood-dark: #6b070b;
+  --blood-crimson: #990d14;
+  --blood-ember: #c4161e;
+
+  --iron-border: rgba(122, 9, 13, 0.38);
+  --iron-border-glow: rgba(184, 20, 27, 0.72);
+
+  --bone-ivory: #dfd3c7;
+  --bone-aged: #a8998e;
+  --bone-ash: #6e5c56;
+
+  --font-blackletter: 'UnifrakturMaguntia', 'Cinzel Decorative', Georgia, serif;
+  --font-gothic: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --font-serif: 'Cinzel', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--void-black);
+  color: var(--bone-ivory);
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--blood-dark);
+  color: var(--bone-ivory);
+}
+
+/* Custom Gothic Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b0204;
+  border: 1px solid rgba(153, 13, 20, 0.45);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6b070b;
+}
+
+/* ==========================================================================
+   AMBIENT LAYERS (PURE BLACK + DARK RED CANDLELIGHT & GOTHIC LATTICE)
+   ========================================================================== */
+#ember-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.catacomb-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(107, 7, 11, 0.22) 0%, rgba(12, 1, 2, 0.72) 48%, #000000 88%),
+    radial-gradient(circle at 50% 100%, rgba(74, 4, 7, 0.22) 0%, transparent 55%);
+}
+
+.gothic-lattice {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(30deg, rgba(122, 9, 13, 0.22) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(122, 9, 13, 0.22) 1px, transparent 1px);
+  background-size: 48px 84px;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   VERTEBRAL SPINE SCROLL RAIL
+   ========================================================================== */
+.spine-rail {
+  position: fixed;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spine-cord {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(153, 13, 20, 0.45), transparent);
+}
+
+.vertebrae-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: relative;
+}
+
+.vertebra {
+  width: 14px;
+  height: 9px;
+  border-radius: 3px;
+  background: #0a0101;
+  border: 1px solid rgba(153, 13, 20, 0.5);
+  box-shadow: 0 0 0 2px #000000;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+
+.vertebra::before,
+.vertebra::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 2px;
+  background: rgba(153, 13, 20, 0.45);
+  transform: translateY(-50%);
+}
+
+.vertebra::before {
+  left: -6px;
+}
+
+.vertebra::after {
+  right: -6px;
+}
+
+.vertebra.active {
+  background: var(--blood-crimson);
+  border-color: var(--bone-ivory);
+  transform: scale(1.22);
+  box-shadow: 0 0 12px rgba(196, 22, 30, 0.75);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(122, 9, 13, 0.35);
+  z-index: 100;
+  transition: padding 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar.scrolled {
+  padding: 0.75rem 2.5rem;
+  background: rgba(3, 0, 0, 0.96);
+  border-bottom-color: rgba(184, 20, 27, 0.55);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.95), 0 1px 16px rgba(122, 9, 13, 0.25);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--bone-ivory);
+}
+
+.brand-skull-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--blood-ember);
+  filter: drop-shadow(0 0 6px rgba(153, 13, 20, 0.75));
+  transition: transform 0.3s ease;
+}
+
+.nav-brand:hover .brand-skull-icon {
+  transform: scale(1.08);
+}
+
+.brand-text {
+  font-family: var(--font-gothic);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-ivory);
+  text-shadow: 0 0 10px rgba(153, 13, 20, 0.55);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-family: var(--font-serif);
+  color: var(--bone-aged);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--blood-ember), transparent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--bone-ivory);
+  text-shadow: 0 0 10px rgba(196, 22, 30, 0.8);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.audio-toll-btn {
+  background: rgba(20, 2, 3, 0.85);
+  border: 1px solid rgba(153, 13, 20, 0.5);
+  color: var(--bone-ivory);
+  padding: 0.48rem 1rem;
+  border-radius: 2px;
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.audio-toll-btn:hover {
+  background: rgba(74, 4, 7, 0.85);
+  border-color: var(--blood-ember);
+  box-shadow: 0 0 16px rgba(153, 13, 20, 0.45);
+}
+
+.blood-drop-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blood-dark);
+  border: 1px solid var(--blood-ember);
+  transition: all 0.3s ease;
+}
+
+.blood-drop-indicator.active {
+  background: var(--blood-ember);
+  box-shadow: 0 0 10px var(--blood-ember);
+  animation: pulseDot 1.1s infinite ease-in-out;
+}
+
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  background: rgba(20, 2, 3, 0.85);
+  border: 1px solid var(--iron-border);
+  cursor: pointer;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--bone-ivory);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 7.5rem 2rem 4.5rem 2rem;
+  position: relative;
+}
+
+.ossuary-hero-container {
+  position: relative;
+  width: 340px;
+  height: 374px;
+  max-width: 82vw;
+  max-height: 90vw;
+  margin: 0 auto 2rem auto;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crimson-candle-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 390px;
+  height: 390px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(153, 13, 20, 0.35) 0%,
+    rgba(74, 4, 7, 0.18) 45%,
+    transparent 72%
+  );
+  animation: haloFlicker 3.2s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-arch-frame {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px rgba(122, 9, 13, 0.45));
+}
+
+.ossuary-image-wrapper {
+  position: relative;
+  width: 82%;
+  height: 84%;
+  border-radius: 50% 50% 6px 6px / 38% 38% 0 0;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid rgba(153, 13, 20, 0.55);
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.95),
+    0 0 28px rgba(122, 9, 13, 0.45),
+    inset 0 0 25px rgba(74, 4, 7, 0.65);
+  animation: ossuaryBreath 2.4s infinite ease-in-out;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  z-index: 2;
+}
+
+.ossuary-hero-container:hover .ossuary-image-wrapper {
+  box-shadow:
+    0 0 50px rgba(184, 20, 27, 0.6),
+    inset 0 0 30px rgba(153, 13, 20, 0.7);
+}
+
+.ossuary-hero-container.shudder .ossuary-image-wrapper {
+  animation: crestStrike 0.42s ease;
+}
+
+.ossuary-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.08) brightness(0.95);
+}
+
+.crest-interaction-hint {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #050101;
+  border: 1px solid rgba(153, 13, 20, 0.65);
+  color: var(--bone-ivory);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.95rem;
+  white-space: nowrap;
+  z-index: 4;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9);
+}
+
+/* Hero Typography */
+.hero-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--blood-ember);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 0 10px rgba(153, 13, 20, 0.6);
+}
+
+.hero-title {
+  font-family: var(--font-blackletter);
+  font-size: clamp(3.1rem, 8vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--bone-ivory);
+  margin-bottom: 1rem;
+  line-height: 1.05;
+  text-shadow:
+    0 2px 0 #000000,
+    0 0 24px rgba(153, 13, 20, 0.55),
+    0 0 55px rgba(74, 4, 7, 0.65);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.12rem, 2.2vw, 1.42rem);
+  color: var(--bone-aged);
+  max-width: 640px;
+  margin: 0 auto 2.2rem auto;
+  font-weight: 400;
+}
+
+.hero-subtitle em {
+  color: var(--bone-ivory);
+  font-style: italic;
+  text-shadow: 0 0 10px rgba(184, 20, 27, 0.55);
+}
+
+/* Sanctum Resonance Strip */
+.resonance-strip {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 2.2rem auto;
+  background: rgba(6, 1, 1, 0.9);
+  border: 1px solid var(--iron-border);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.95), 0 0 20px rgba(56, 3, 5, 0.25);
+}
+
+.resonance-meta {
+  text-align: left;
+  min-width: 104px;
+}
+
+.resonance-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--bone-ash);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.resonance-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--bone-ivory);
+  text-shadow: 0 0 10px rgba(184, 20, 27, 0.8);
+}
+
+.resonance-value small {
+  font-size: 0.68rem;
+  color: var(--blood-ember);
+}
+
+.resonance-waveform {
+  flex: 1;
+  height: 40px;
+  overflow: hidden;
+}
+
+.ecg-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ecg-path {
+  fill: none;
+  stroke: var(--blood-ember);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(184, 20, 27, 0.85));
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: ecgTrace 2.2s linear infinite;
+}
+
+/* Gothic CTA Buttons */
+.hero-cta-group {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-crimson {
+  background: linear-gradient(180deg, #6b070b 0%, #330204 100%);
+  color: var(--bone-ivory);
+  text-decoration: none;
+  padding: 0.85rem 2.1rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  border: 1px solid rgba(196, 22, 30, 0.7);
+  box-shadow: 0 6px 22px rgba(74, 4, 7, 0.55), inset 0 1px 0 rgba(223, 211, 199, 0.15);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn-crimson:hover {
+  background: linear-gradient(180deg, #8c0b10 0%, #4a0407 100%);
+  border-color: var(--bone-ivory);
+  box-shadow: 0 0 26px rgba(184, 20, 27, 0.65);
+  transform: translateY(-2px);
+}
+
+.btn-obsidian {
+  background: rgba(5, 1, 1, 0.9);
+  color: var(--bone-aged);
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  border: 1px solid var(--iron-border);
+  transition: all 0.25s ease;
+}
+
+.btn-obsidian:hover {
+  background: rgba(56, 3, 5, 0.45);
+  border-color: var(--blood-ember);
+  color: var(--bone-ivory);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   BONE DIVIDERS & SECTIONS
+   ========================================================================== */
+.bone-divider {
+  max-width: 900px;
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.bone-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(153, 13, 20, 0.55), transparent);
+}
+
+.bone-emblem {
+  width: 64px;
+  height: 32px;
+  color: var(--bone-aged);
+  filter: drop-shadow(0 0 6px rgba(122, 9, 13, 0.5));
+}
+
+.section {
+  padding: 6rem 2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.8rem;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--blood-ember);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-blackletter);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--bone-ivory);
+  text-shadow: 0 0 18px rgba(153, 13, 20, 0.45);
+}
+
+.section-desc {
+  color: var(--bone-aged);
+  max-width: 560px;
+  margin: 0.75rem auto 0 auto;
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   THE RELIQUARY (PROJECTS GRID WITH GOTHIC ARCHES)
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2.2rem;
+}
+
+.relic-card {
+  background: var(--obsidian-surface);
+  border: 1px solid var(--iron-border);
+  outline: 1px solid rgba(56, 3, 5, 0.5);
+  outline-offset: -6px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.relic-card::before,
+.relic-card::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--blood-crimson);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.relic-card::before {
+  top: 4px;
+  left: 4px;
+  border-width: 2px 0 0 2px;
+}
+
+.relic-card::after {
+  bottom: 4px;
+  right: 4px;
+  border-width: 0 2px 2px 0;
+}
+
+.relic-card:hover {
+  transform: translateY(-6px);
+  background: var(--obsidian-hover);
+  border-color: var(--iron-border-glow);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.95), 0 0 26px rgba(122, 9, 13, 0.32);
+}
+
+.relic-arch-top {
+  height: 235px;
+  background: radial-gradient(circle at center, #140204 0%, #000000 85%);
+  border-bottom: 1px solid var(--iron-border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.relic-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease, filter 0.55s ease;
+}
+
+.relic-img.contain {
+  object-fit: contain;
+  padding: 1.5rem;
+}
+
+.relic-img.crimson-filter {
+  filter: sepia(1) hue-rotate(-52deg) saturate(2.6) contrast(1.22) brightness(0.76);
+}
+
+.relic-img.is-missing {
+  display: none;
+}
+
+.relic-card:hover .relic-img {
+  transform: scale(1.06);
+}
+
+.relic-svg-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: var(--bone-aged);
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+}
+
+.relic-svg-fallback.visible {
+  display: flex;
+}
+
+.relic-svg-fallback svg {
+  width: 96px;
+  height: 96px;
+}
+
+.relic-svg-fallback span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blood-ember);
+}
+
+.relic-badge {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(153, 13, 20, 0.6);
+  color: var(--bone-ivory);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+}
+
+.relic-body {
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.relic-title {
+  font-family: var(--font-gothic);
+  font-size: 1.32rem;
+  color: var(--bone-ivory);
+  margin-bottom: 0.55rem;
+  letter-spacing: 0.05em;
+}
+
+.relic-summary {
+  color: var(--bone-aged);
+  font-size: 1.04rem;
+  margin-bottom: 1.4rem;
+  flex-grow: 1;
+}
+
+.relic-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.4rem;
+}
+
+.tag-pill {
+  background: rgba(56, 3, 5, 0.35);
+  color: var(--bone-ivory);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid rgba(122, 9, 13, 0.4);
+}
+
+.relic-action {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--bone-ivory);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.relic-action:hover {
+  color: var(--blood-ember);
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   THE OSTEOLOGY (SKILLS / BONES)
+   ========================================================================== */
+.osteology-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.bone-card {
+  background: var(--obsidian-surface);
+  border: 1px solid var(--iron-border);
+  padding: 2.2rem;
+  position: relative;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bone-card:hover {
+  border-color: var(--iron-border-glow);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9), 0 0 20px rgba(122, 9, 13, 0.26);
+}
+
+.osteology-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--blood-ember);
+  margin-bottom: 1.15rem;
+  filter: drop-shadow(0 0 8px rgba(153, 13, 20, 0.55));
+}
+
+.osteology-title {
+  font-family: var(--font-gothic);
+  font-size: 1.28rem;
+  color: var(--bone-ivory);
+  margin-bottom: 0.35rem;
+}
+
+.osteology-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blood-ember);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin-bottom: 1.2rem;
+}
+
+.osteology-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.osteology-list li {
+  color: var(--bone-aged);
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.osteology-list li::before {
+  content: '†';
+  color: var(--blood-crimson);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   THE BONE LEDGER (TELEMETRY)
+   ========================================================================== */
+.ledger-panel {
+  background: rgba(6, 1, 1, 0.92);
+  border: 1px solid rgba(153, 13, 20, 0.45);
+  padding: 2.5rem;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.95), inset 0 0 30px rgba(56, 3, 5, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.ledger-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blood-ember), transparent);
+  animation: scanTop 3.6s infinite linear;
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.6rem;
+  text-align: center;
+}
+
+.ledger-box {
+  padding: 1.5rem;
+  background: #000000;
+  border: 1px solid rgba(122, 9, 13, 0.3);
+}
+
+.ledger-num {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--bone-ivory);
+  text-shadow: 0 0 12px rgba(184, 20, 27, 0.65);
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.ledger-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--bone-ash);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* ==========================================================================
+   SUMMON / WAX SEAL CONTACT
+   ========================================================================== */
+.summon-container {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--obsidian-surface);
+  border: 1px solid var(--iron-border);
+  outline: 1px solid rgba(122, 9, 13, 0.25);
+  outline-offset: -8px;
+  padding: 3.8rem 2.2rem 3.2rem 2.2rem;
+  position: relative;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.95);
+}
+
+.wax-seal {
+  width: 62px;
+  height: 62px;
+  margin: -5.4rem auto 1.4rem auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #990d14, #4a0407 75%, #260103 100%);
+  border: 2px solid rgba(223, 211, 199, 0.25);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.95), 0 0 18px rgba(153, 13, 20, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: var(--bone-ivory);
+}
+
+.summon-quote {
+  font-family: var(--font-body);
+  font-size: 1.45rem;
+  font-style: italic;
+  color: var(--bone-ivory);
+  margin-bottom: 1rem;
+  text-shadow: 0 0 12px rgba(153, 13, 20, 0.35);
+}
+
+.summon-desc {
+  color: var(--bone-aged);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.summon-btn-group {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2.2rem;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(122, 9, 13, 0.35);
+  background: #000000;
+  padding: 2.2rem;
+  text-align: center;
+}
+
+.footer-text {
+  font-family: var(--font-mono);
+  color: var(--bone-ash);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+
+.footer-text a {
+  color: var(--blood-ember);
+  text-decoration: none;
+}
+
+.footer-text a:hover {
+  color: var(--bone-ivory);
+}
+
+/* ==========================================================================
+   RELIC INSPECTION MODAL
+   ========================================================================== */
+.relic-modal[hidden] {
+  display: none;
+}
+
+.relic-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.relic-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.relic-modal-frame {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  width: 100%;
+  background: #050101;
+  border: 1px solid var(--blood-crimson);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 1), 0 0 35px rgba(122, 9, 13, 0.45);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--bone-aged);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  color: var(--blood-ember);
+}
+
+.modal-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blood-ember);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.3rem;
+}
+
+.modal-title {
+  font-family: var(--font-gothic);
+  font-size: 1.6rem;
+  color: var(--bone-ivory);
+  margin-bottom: 1.2rem;
+}
+
+.modal-media-box {
+  background: #000000;
+  border: 1px solid var(--iron-border);
+  max-height: 340px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.modal-media-box img {
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-desc {
+  color: var(--bone-aged);
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes ossuaryBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.022);
+  }
+}
+
+@keyframes crestStrike {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.95);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes haloFlicker {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  45% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  70% {
+    opacity: 0.56;
+    transform: translate(-50%, -50%) scale(0.99);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+}
+
+@keyframes ecgTrace {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scanTop {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 820px) {
+  .spine-rail {
+    display: none;
+  }
+
+  .navbar {
+    padding: 0.9rem 1.25rem;
+  }
+
+  .navbar.scrolled {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(3, 0, 0, 0.97);
+    border-bottom: 1px solid var(--iron-border);
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.1rem;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .ossuary-hero-container {
+    width: 270px;
+    height: 298px;
+  }
+
+  .crimson-candle-halo {
+    width: 310px;
+    height: 310px;
+  }
+
+  .section {
+    padding: 4.5rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
