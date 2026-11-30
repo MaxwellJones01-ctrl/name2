@@ -2,25 +2,477 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Jones Portfolio</title>
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maxwell Jones | The Crimson Ossuary</title>
+    <meta
+      name="description"
+      content="Maxwell Jones — Medieval gothic digital archive crafted in obsidian black, dried blood crimson, and carved bone."
+    />
+
+    <!-- Medieval Gothic & Engraved Serif Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=UnifrakturMaguntia&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="style.css" />
-
-
   </head>
   <body>
-    <img src="images/Halloween Hand.png" alt="Girl in a jacket" width="500" height="600">
-    
-<htlm land="en"
-  <head>
-  <meta charset="utf-8"/>
-  <title>Jones Portfolio</title>
-  <meta name="viewport" content="width-device-width" />
-  <link rel="stylesheet" href=style.css" />
+    <!-- Deep Black & Dark Red Ember / Bone-Ash Canvas -->
+    <canvas id="ember-canvas" aria-hidden="true"></canvas>
 
-  
-</head>
-  <body>
-<img src="images/frogstamp1.png" alt="Girl in a jacket" width="500" height="600">
-<img src="images/frogstamp2.png" alt="Girl in a jacket" width="500" height="600">
-<img src="images/frogstamp3.png" alt="Girl in a jacket" width="500" height="600">
+    <!-- Catacomb Vignette & Gothic Tracery Overlay -->
+    <div class="catacomb-vignette" aria-hidden="true"></div>
+    <div class="gothic-lattice" aria-hidden="true"></div>
+
+    <!-- Vertebral Spine Scroll Progress Indicator -->
+    <aside class="spine-rail" aria-hidden="true" title="Vertebral Descent">
+      <div class="spine-cord"></div>
+      <div class="vertebrae-stack" id="vertebrae-stack">
+        <span class="vertebra" data-target="hero"></span>
+        <span class="vertebra" data-target="reliquary"></span>
+        <span class="vertebra" data-target="osteology"></span>
+        <span class="vertebra" data-target="ledger"></span>
+        <span class="vertebra" data-target="summon"></span>
+      </div>
+    </aside>
+
+    <div class="content-wrapper">
+      <!-- Navigation Bar -->
+      <nav class="navbar" id="navbar">
+        <a href="#hero" class="nav-brand">
+          <!-- Gothic Skull Crest Icon -->
+          <svg class="brand-skull-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path
+              d="M16 3C10.2 3 6 7.1 6 12.6c0 3.2 1.4 5.7 3.3 7.3l.6 4.1c.1.8.8 1.4 1.6 1.4h9c.8 0 1.5-.6 1.6-1.4l.6-4.1c1.9-1.6 3.3-4.1 3.3-7.3C26 7.1 21.8 3 16 3Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              fill="rgba(122, 9, 13, 0.25)"
+            />
+            <path
+              d="M10.5 13.5c0-1.4 1.2-2.5 2.5-2.5s2.2 1.1 2.2 2.5c0 1.3-1 2.2-2.2 2.2s-2.5-.9-2.5-2.2Zm6.3 0c0-1.4 1-2.5 2.2-2.5s2.5 1.1 2.5 2.5c0 1.3-1.2 2.2-2.5 2.2s-2.2-.9-2.2-2.2Z"
+              fill="currentColor"
+            />
+            <path
+              d="M16 17.2l-1.4 2.3h2.8L16 17.2ZM12.5 25.4v-2.6m3.5 2.6v-2.6m3.5 2.6v-2.6"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-text">Maxwell Jones</span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#hero" class="nav-link">Sanctum</a></li>
+          <li><a href="#reliquary" class="nav-link">Reliquary</a></li>
+          <li><a href="#osteology" class="nav-link">Osteology</a></li>
+          <li><a href="#ledger" class="nav-link">Ledger</a></li>
+          <li><a href="#summon" class="nav-link">Summon</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            class="audio-toll-btn"
+            id="toggle-audio-btn"
+            aria-label="Toggle Cathedral Pulse Audio"
+            aria-pressed="false"
+          >
+            <span class="blood-drop-indicator"></span>
+            <span id="audio-btn-text">Awaken Pulse</span>
+          </button>
+
+          <button
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <header class="hero-section" id="hero">
+        <!-- Pointed Gothic Arch Ossuary Centerpiece -->
+        <div class="ossuary-hero-container" id="hero-crest-target" title="Click to toll the ossuary">
+          <div class="crimson-candle-halo"></div>
+
+          <!-- Wrought-Iron Gothic Arch SVG Frame -->
+          <svg class="hero-arch-frame" viewBox="0 0 400 440" fill="none" aria-hidden="true">
+            <path
+              d="M200 12 C110 85, 36 168, 36 270 L36 424 L364 424 L364 270 C364 168, 290 85, 200 12 Z"
+              stroke="rgba(153, 13, 20, 0.55)"
+              stroke-width="2"
+            />
+            <path
+              d="M200 28 C122 94, 52 172, 52 270 L52 410 L348 410 L348 270 C348 172, 278 94, 200 28 Z"
+              stroke="rgba(214, 200, 188, 0.2)"
+              stroke-width="1"
+              stroke-dasharray="4 6"
+            />
+            <!-- Spire Finial -->
+            <path d="M200 2 L205 18 L200 24 L195 18 Z" fill="#990d14" />
+            <!-- Corner Crossed Bones Hints -->
+            <circle cx="52" cy="410" r="4" fill="#7a090d" />
+            <circle cx="348" cy="410" r="4" fill="#7a090d" />
+          </svg>
+
+          <div class="ossuary-image-wrapper">
+            <img
+              src="images/gothic_ossuary_crest.jpg"
+              alt="Medieval gothic skull and ribcage ossuary emblem lit by dark crimson candlelight"
+              class="ossuary-image"
+            />
+          </div>
+
+          <div class="crest-interaction-hint">Strike the Ossuary</div>
+        </div>
+
+        <p class="hero-tagline">CODEX OSSUARIUM &bull; FOLIO II</p>
+        <h1 class="hero-title">Maxwell Jones</h1>
+        <p class="hero-subtitle">
+          Architect of <em>obsidian realms</em> and <em>carved relics</em>. Forging medieval gothic interfaces
+          from pitch shadow, dried crimson, and enduring bone.
+        </p>
+
+        <!-- Crimson Sanctum Resonance Strip -->
+        <div class="resonance-strip">
+          <div class="resonance-meta">
+            <div class="resonance-label">Sanctum Toll</div>
+            <div class="resonance-value"><span id="current-bpm-val">60</span> <small>BPM</small></div>
+          </div>
+          <div class="resonance-waveform" aria-hidden="true">
+            <svg class="ecg-svg" viewBox="0 0 600 40" preserveAspectRatio="none">
+              <path
+                class="ecg-path"
+                d="M0,20 L110,20 L125,13 L135,27 L148,20 L205,20 L216,4 L229,36 L241,10 L252,25 L268,20 L390,20 L405,13 L415,27 L428,20 L485,20 L496,4 L509,36 L521,10 L532,25 L548,20 L600,20"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="#reliquary" class="btn-crimson">
+            <span>Enter the Reliquary</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#osteology" class="btn-obsidian">Examine the Bones</a>
+        </div>
+      </header>
+
+      <!-- Crossed Bones Section Divider -->
+      <div class="bone-divider" aria-hidden="true">
+        <span class="bone-line"></span>
+        <svg class="bone-emblem" viewBox="0 0 64 32" fill="none">
+          <path
+            d="M12 8c-2.2 0-4 1.6-4 3.6 0 1 .4 1.9 1.1 2.5-.7.6-1.1 1.5-1.1 2.5 0 2 1.8 3.6 4 3.6 1.6 0 3-.9 3.6-2.2l16.4-2 16.4 2c.6 1.3 2 2.2 3.6 2.2 2.2 0 4-1.6 4-3.6 0-1-.4-1.9-1.1-2.5.7-.6 1.1-1.5 1.1-2.5 0-2-1.8-3.6-4-3.6-1.6 0-3 .9-3.6 2.2L32 12.2 15.6 10.2C15 8.9 13.6 8 12 8Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            fill="rgba(122, 9, 13, 0.2)"
+          />
+          <circle cx="32" cy="16" r="3" fill="#990d14" />
+        </svg>
+        <span class="bone-line"></span>
+      </div>
+
+      <!-- The Reliquary (Projects & Artifacts) -->
+      <section class="section" id="reliquary">
+        <div class="section-header">
+          <p class="section-eyebrow">Exhibits of the Crypt</p>
+          <h2 class="section-title">The Reliquary</h2>
+          <p class="section-desc">
+            Preserved digital artifacts, skeletal illustrations, and atmospheric web experiments sealed in dark iron.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Relic 1: Halloween Hand (Existing GitHub Pages Asset with Skeletal SVG Fallback) -->
+          <article class="relic-card">
+            <div class="relic-arch-top">
+              <img
+                src="images/Halloween Hand.png"
+                alt="The Severed Grasp gothic hand artwork"
+                class="relic-img contain"
+                onerror="this.classList.add('is-missing'); this.nextElementSibling.classList.add('visible');"
+              />
+              <div class="relic-svg-fallback" aria-hidden="true">
+                <!-- Skeletal Hand SVG -->
+                <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M44 106V74l-8-14-5-22m13 36l2-38m14 38l1-44m12 45l6-36m-3 38l14-14" stroke-linecap="round" />
+                  <rect x="40" y="72" width="38" height="22" rx="6" fill="rgba(122,9,13,0.18)" />
+                  <circle cx="31" cy="38" r="2.5" fill="#990d14" />
+                  <circle cx="46" cy="36" r="2.5" fill="#990d14" />
+                  <circle cx="61" cy="30" r="2.5" fill="#990d14" />
+                  <circle cx="77" cy="39" r="2.5" fill="#990d14" />
+                  <circle cx="89" cy="61" r="2.5" fill="#990d14" />
+                </svg>
+                <span>Specimen // Hand Relic</span>
+              </div>
+              <span class="relic-badge">Relic I</span>
+            </div>
+
+            <div class="relic-body">
+              <h3 class="relic-title">The Severed Grasp</h3>
+              <p class="relic-summary">
+                A macabre anatomical study of bone and shadow. Crafted to evoke medieval memento mori and tactile dread.
+              </p>
+              <div class="relic-tags">
+                <span class="tag-pill">Specimen</span>
+                <span class="tag-pill">Memento Mori</span>
+                <span class="tag-pill">Asset</span>
+              </div>
+              <button
+                type="button"
+                class="relic-action inspect-relic-btn"
+                data-title="The Severed Grasp"
+                data-code="FOLIO // 0x01"
+                data-src="images/Halloween Hand.png"
+                data-desc="An original visual asset housed in the name2 repository, framed within a blood-crimson reliquary."
+              >
+                Inspect Relic &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Relic 2: The Crimson Ossuary -->
+          <article class="relic-card">
+            <div class="relic-arch-top">
+              <img
+                src="images/gothic_ossuary_crest.jpg"
+                alt="Skull and ribcage gothic ossuary emblem"
+                class="relic-img"
+              />
+              <span class="relic-badge">Relic II</span>
+            </div>
+
+            <div class="relic-body">
+              <h3 class="relic-title">Ossuary Sanctum</h3>
+              <p class="relic-summary">
+                An interactive gothic chamber combining real-time ember physics, cathedral bell synthesis, and carved
+                bone geometry.
+              </p>
+              <div class="relic-tags">
+                <span class="tag-pill">Canvas 2D</span>
+                <span class="tag-pill">Web Audio</span>
+                <span class="tag-pill">Gothic UI</span>
+              </div>
+              <button
+                type="button"
+                class="relic-action inspect-relic-btn"
+                data-title="Ossuary Sanctum"
+                data-code="FOLIO // 0x02"
+                data-src="images/gothic_ossuary_crest.jpg"
+                data-desc="Centerpiece crest forged in pitch black and dried crimson, pulsing with synthesized catacomb acoustics."
+              >
+                Inspect Relic &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Relic 3: Arterial Chamber (Recolored Human Heart / Frogstamp Archive) -->
+          <article class="relic-card">
+            <div class="relic-arch-top">
+              <img
+                src="images/human_heart.jpg"
+                alt="Blood crimson anatomical heart specimen"
+                class="relic-img crimson-filter"
+              />
+              <span class="relic-badge">Relic III</span>
+            </div>
+
+            <div class="relic-body">
+              <h3 class="relic-title">The Blood Vessel</h3>
+              <p class="relic-summary">
+                Vascular architecture recast in deep arterial crimson and obsidian ink—bridging living pulse and static
+                catacomb stone.
+              </p>
+              <div class="relic-tags">
+                <span class="tag-pill">Anatomy</span>
+                <span class="tag-pill">Crimson</span>
+                <span class="tag-pill">Interactive</span>
+              </div>
+              <a href="#hero" class="relic-action">Strike the Crest &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Ribcage / Vertebrae Divider -->
+      <div class="bone-divider" aria-hidden="true">
+        <span class="bone-line"></span>
+        <svg class="bone-emblem" viewBox="0 0 64 32" fill="none">
+          <path
+            d="M32 3v26M21 8c5 2 17 2 22 0M18 15c6 2.5 22 2.5 28 0M21 22c5 2 17 2 22 0"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+          <circle cx="32" cy="15" r="2.6" fill="#990d14" />
+        </svg>
+        <span class="bone-line"></span>
+      </div>
+
+      <!-- The Osteology (Structural Skills Breakdown) -->
+      <section class="section" id="osteology">
+        <div class="section-header">
+          <p class="section-eyebrow">Skeletal Framework</p>
+          <h2 class="section-title">The Osteology</h2>
+          <p class="section-desc">
+            Every creation rests upon rigid bone—architecture, dark craftsmanship, and disciplined execution.
+          </p>
+        </div>
+
+        <div class="osteology-grid">
+          <!-- Cranium -->
+          <div class="bone-card">
+            <svg class="osteology-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3C7.6 3 4.5 6.1 4.5 10.2c0 2.4 1.1 4.3 2.5 5.5l.5 3.3c.1.6.6 1 1.2 1h6.6c.6 0 1.1-.4 1.2-1l.5-3.3c1.4-1.2 2.5-3.1 2.5-5.5C19.5 6.1 16.4 3 12 3Z" />
+              <circle cx="9.2" cy="10.8" r="1.4" fill="currentColor" />
+              <circle cx="14.8" cy="10.8" r="1.4" fill="currentColor" />
+              <path d="M10 20v-2.2m2 2.2v-2.2m2 2.2v-2.2" stroke-linecap="round" />
+            </svg>
+            <h3 class="osteology-title">The Cranium</h3>
+            <p class="osteology-subtitle">Gothic Aesthetic &amp; Vision</p>
+            <ul class="osteology-list">
+              <li>Pure Deep Black &amp; Dark Red Direction</li>
+              <li>Medieval Blackletter &amp; Serif Hierarchy</li>
+              <li>Memento Mori &amp; Bone Iconography</li>
+              <li>Chiaroscuro Lighting &amp; Vignettes</li>
+            </ul>
+          </div>
+
+          <!-- Ribcage -->
+          <div class="bone-card">
+            <svg class="osteology-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M12 3v18" />
+              <path d="M6 7c2.5 1.5 9.5 1.5 12 0" />
+              <path d="M4.5 11.5c3.5 1.8 11.5 1.8 15 0" />
+              <path d="M5.5 16c3 1.5 10 1.5 13 0" />
+            </svg>
+            <h3 class="osteology-title">The Ribcage</h3>
+            <p class="osteology-subtitle">Structural Markup &amp; Style</p>
+            <ul class="osteology-list">
+              <li>Semantic HTML5 Foundations</li>
+              <li>Custom Gothic Arch &amp; Ironwork CSS</li>
+              <li>Responsive Catacomb Grid Systems</li>
+              <li>Accessible Contrast &amp; Motion Guards</li>
+            </ul>
+          </div>
+
+          <!-- Spine -->
+          <div class="bone-card">
+            <svg class="osteology-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <rect x="9" y="3" width="6" height="3.2" rx="1.2" />
+              <rect x="8.5" y="8" width="7" height="3.2" rx="1.2" />
+              <rect x="8.5" y="13" width="7" height="3.2" rx="1.2" />
+              <rect x="9.5" y="18" width="5" height="3.2" rx="1.2" />
+              <path d="M12 6.2V8m0 3.2V13m0 3.2V18" />
+            </svg>
+            <h3 class="osteology-title">The Spine</h3>
+            <p class="osteology-subtitle">Kinetic Code &amp; Deployment</p>
+            <ul class="osteology-list">
+              <li>Vanilla JavaScript &amp; Canvas 2D Embers</li>
+              <li>Web Audio Bell &amp; Heartbeat Synthesis</li>
+              <li>Zero-Dependency GitHub Pages Build</li>
+              <li>Scroll-Synced Vertebral Telemetry</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Ledger (Vitals & Sanctum Stats) -->
+      <section class="section" id="ledger">
+        <div class="section-header">
+          <p class="section-eyebrow">Inscribed Telemetry</p>
+          <h2 class="section-title">The Bone Ledger</h2>
+        </div>
+
+        <div class="ledger-panel">
+          <div class="ledger-grid">
+            <div class="ledger-box">
+              <div class="ledger-num" id="ledger-bpm">60</div>
+              <div class="ledger-label">Sanctum Cadence (BPM)</div>
+            </div>
+            <div class="ledger-box">
+              <div class="ledger-num">CCVI</div>
+              <div class="ledger-label">206 Bones Catalogued</div>
+            </div>
+            <div class="ledger-box">
+              <div class="ledger-num">#000</div>
+              <div class="ledger-label">Obsidian Void Floor</div>
+            </div>
+            <div class="ledger-box">
+              <div class="ledger-num">0ms</div>
+              <div class="ledger-label">External Bloat</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summon (Contact & Wax Seal) -->
+      <section class="section" id="summon">
+        <div class="summon-container">
+          <div class="wax-seal" aria-hidden="true">M&bull;J</div>
+          <p class="section-eyebrow">Send a Raven</p>
+          <h2 class="section-title" style="margin-bottom: 1rem;">Summon</h2>
+          <p class="summon-quote">
+            &ldquo;From dust and iron, only the skeleton endures.&rdquo;
+          </p>
+          <p class="summon-desc">
+            Seeking dark atmospheric design, gothic web architecture, or bespoke digital relics? Leave word at the gate.
+          </p>
+          <div class="summon-btn-group">
+            <a
+              href="https://github.com/maxwelljones01-ctrl/name2"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-crimson"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+              <span>Repository Gate</span>
+            </a>
+            <a href="https://github.com/maxwelljones01-ctrl" target="_blank" rel="noopener noreferrer" class="btn-obsidian">
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p class="footer-text">
+          &copy; MMXXVI Maxwell Jones &bull; Carved in Obsidian &amp; Dark Crimson &bull;
+          <a href="https://maxwelljones01-ctrl.github.io/name2/" target="_blank" rel="noopener noreferrer">name2</a>
+        </p>
+      </footer>
+    </div>
+
+    <!-- Relic Inspection Modal -->
+    <div class="relic-modal" id="relic-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="relic-modal-backdrop" id="modal-backdrop"></div>
+      <div class="relic-modal-frame">
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close Relic Modal">&times;</button>
+        <p class="modal-code" id="modal-code">FOLIO</p>
+        <h3 class="modal-title" id="modal-title">Relic Title</h3>
+        <div class="modal-media-box">
+          <img id="modal-img" src="" alt="" />
+        </div>
+        <p class="modal-desc" id="modal-desc"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
