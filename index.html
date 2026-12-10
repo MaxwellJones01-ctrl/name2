@@ -33,8 +33,8 @@
       <div class="vertebrae-stack" id="vertebrae-stack">
         <span class="vertebra" data-target="hero"></span>
         <span class="vertebra" data-target="2D"></span>
-        <span class="vertebra" data-target="osteology"></span>
-        <span class="vertebra" data-target="ledger"></span>
+        <span class="vertebra" data-target="3D"></span>
+        <span class="vertebra" data-target="Video"></span>
         <span class="vertebra" data-target="summon"></span>
       </div>
     </aside>
@@ -68,8 +68,8 @@
         <ul class="nav-links" id="nav-links">
           <li><a href="#hero" class="nav-link">Sanctum</a></li>
           <li><a href="#2D" class="nav-link">2D</a></li>
-          <li><a href="#osteology" class="nav-link">Osteology</a></li>
-          <li><a href="#ledger" class="nav-link">Ledger</a></li>
+          <li><a href="#osteology" class="nav-link">3D</a></li>
+          <li><a href="#ledger" class="nav-link">Video</a></li>
           <li><a href="#summon" class="nav-link">Summon</a></li>
         </ul>
 
@@ -435,6 +435,66 @@
             </div>
           </article>
 
+          
+      <!-- 3D (Projects & Assignments) -->
+      <section class="section" id="3D">
+        <div class="section-header">
+          <p class="section-eyebrow">Welcome</p>
+          <h2 class="section-title">3D</h2>
+          <p class="section-desc">
+            Preserved digital artifacts, skeletal illustrations, and  web experiments sealed.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Relic 6: Halloween Hand (Existing GitHub Pages) -->
+          <article class="relic-card">
+            <div class="relic-arch-top">
+              <img
+                src="images/linc.png"
+                alt="Lincoln head artwork"
+                class="relic-img contain"
+                onerror="this.classList.add('is-missing'); this.nextElementSibling.classList.add('visible');"
+              />
+              <div class="relic-svg-fallback" aria-hidden="true">
+                <!-- Presidential Head SVG -->
+                <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M44 106V74l-8-14-5-22m13 36l2-38m14 38l1-44m12 45l6-36m-3 38l14-14" stroke-linecap="round" />
+                  <rect x="40" y="72" width="38" height="22" rx="6" fill="rgba(122,9,13,0.18)" />
+                  <circle cx="31" cy="38" r="2.5" fill="#990d14" />
+                  <circle cx="46" cy="36" r="2.5" fill="#990d14" />
+                  <circle cx="61" cy="30" r="2.5" fill="#990d14" />
+                  <circle cx="77" cy="39" r="2.5" fill="#990d14" />
+                  <circle cx="89" cy="61" r="2.5" fill="#990d14" />
+                </svg>
+                <span>Specimen // Head Relic</span>
+              </div>
+              <span class="relic-badge">Relic IV</span>
+            </div>
+
+            <div class="relic-body">
+              <h3 class="relic-title">Lincoln Head</h3>
+              <p class="relic-summary">
+                It's in the name.
+              </p>
+              <div class="relic-tags">
+                <span class="tag-pill">Specimen</span>
+                <span class="tag-pill">Memento Mori</span>
+                <span class="tag-pill">Asset</span>
+              </div>
+              <button
+                type="button"
+                class="relic-action inspect-relic-btn"
+                data-title="Lincoln Head"
+                data-code="FOLIO // 0x01"
+                data-src="images/linc.png"
+                data-desc="It was a little difficult, but I did it."
+              >
+                Touch the head &rarr;
+              </button>
+            </div>
+          </article>
+          
           <!-- Ribcage -->
           <div class="bone-card">
             <svg class="osteology-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
